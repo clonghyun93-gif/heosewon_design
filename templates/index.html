@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f5f0">
+  <title>PARTS OFFICE · PNO 부품 요청</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 2 10 5.7v8.6L12 22l-10-5.7V7.7L12 2ZM2 7.7 12 13.4 22 7.7M12 13.4V22"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 4h12v15H2zM14 9h4l4 5v5h-8M14 14h8"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="19" r="2.5"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="m9 2-.6 3-2 .9L3.7 5l-2 3.5 2.3 2v2.8l-2.3 2 2 3.5 2.7-.9 2 .9L9 22h4l.6-3.2 2-.9 2.7.9 2-3.5-2.3-2v-2.8l2.3-2-2-3.5-2.7.9-2-.9L13 2z"/><circle cx="11" cy="12" r="3"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 10h18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 1-3.2-5.2L20 8M20 3v5h-5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5" fill="currentColor" stroke="none"/><path d="M5 20v-2c0-3 3.2-5 7-5s7 2 7 5v2Z" fill="currentColor" stroke="none"/></symbol>
+</svg>
+<aside class="sidebar">
+  <a class="brand" href="/" aria-label="Parts Office 홈"><span class="brand-mark" aria-hidden="true"><i></i><i></i></span><strong>PARTS<br>OFFICE</strong></a>
+  <nav aria-label="주 메뉴">
+    <button class="nav-item active" data-view="request" aria-current="page"><svg><use href="#i-box"/></svg>부품 요청</button>
+    <button class="nav-item" data-view="history"><svg><use href="#i-clock"/></svg>요청 내역</button>
+    <button class="nav-item" data-view="delivery"><svg><use href="#i-truck"/></svg>배송 조회</button>
+    <button class="nav-item" data-view="inventory"><svg><use href="#i-gear"/></svg>부품 관리</button>
+  </nav>
+  <div class="sidebar-footer">PARTS OFFICE <small>DESIGN PREVIEW · v1.0</small></div>
+</aside>
+<main>
+  <header class="topbar">
+    <label class="search"><svg><use href="#i-search"/></svg><input id="search" type="search" placeholder="부품명, 품번을 검색하세요.." aria-label="부품명, 품번 검색"></label>
+    <div class="account"><span class="live"><i></i> 온라인</span><span class="divider"></span><span class="avatar"><svg><use href="#i-user"/></svg></span><span>데모 사용자</span></div>
+  </header>
+
+  <section class="hero" id="hero" aria-labelledby="hero-title">
+    <div class="scene" aria-hidden="true">
+      <div class="sky-glow"></div><div class="ribbon ribbon-pale"></div><div class="ribbon ribbon-red"></div>
+      <div class="horizon"></div><div class="guardrail"></div><div class="road"></div><div class="lane lane-one"></div><div class="lane lane-two"></div>
+      <div class="motion-streaks"><i></i><i></i><i></i></div>
+      <div class="vehicle">
+        <div class="contact-shadow"></div>
+        <img class="truck-art" src="{{ url_for('static', filename='img/truck.svg') }}" width="560" height="235" alt="" draggable="false">
+      </div>
+    </div>
+    <div class="hero-copy"><div class="eyebrow"><i></i> PNO · PARTS DELIVERY</div>
+      <h1 id="hero-title">부품이<br>필요해졌어요<span>.</span></h1>
+      <p>지금 필요한 부품을 요청하고,<br>빠르게 받아보세요.</p>
+    </div>
+    <button id="replay" class="replay" title="트럭 등장 효과 다시 보기" aria-label="트럭 등장 효과 다시 보기"><svg><use href="#i-replay"/></svg></button>
+  </section>
+
+  <section class="requests" aria-labelledby="list-title">
+    <div class="section-head">
+      <div><span class="section-rule"></span><h2 id="list-title">부품 요청 목록</h2></div>
+      <div class="controls">
+        <label class="select-wrap"><select id="status" aria-label="상태 필터"><option value="">전체 상태</option><option>대기</option><option>승인</option><option>검토</option><option>완료</option></select></label>
+        <label class="select-wrap period"><svg><use href="#i-calendar"/></svg><select id="period" aria-label="기간 필터"><option value="">기간 선택</option><option value="7">최근 7일</option><option value="30">최근 30일</option></select></label>
+        <button class="primary" id="open-request"><svg><use href="#i-plus"/></svg>부품 요청하기</button>
+      </div>
+    </div>
+    <div class="table-shell">
+      <table><thead><tr><th scope="col">번호</th><th scope="col">부품명</th><th scope="col">품번</th><th scope="col">요청자</th><th scope="col">요청일</th><th scope="col">수량</th><th scope="col">상태</th><th scope="col">상세보기</th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+    <div class="table-footer"><p id="count" aria-live="polite"></p><nav class="pagination" id="pagination" aria-label="페이지 이동"></nav></div>
+    <div class="demo-note">DESIGN PREVIEW <span>·</span> 예시 데이터이며 실제 사내 DB와 연결되지 않습니다.</div>
+  </section>
+</main>
+<dialog id="request-dialog">
+  <form id="request-form"><div class="dialog-title"><div><small>PARTS OFFICE / DEMO</small><h2>부품 요청하기</h2></div><button type="button" class="close-dialog" aria-label="닫기">×</button></div>
+  <div class="form-grid"><label>부품명<input required name="name" maxlength="80" placeholder="예: 베어링 어셈블리"></label><label>품번<input required name="code" maxlength="40" placeholder="예: BRG-001"></label><label>요청자<input required name="person" maxlength="30" value="데모 사용자"></label><label>수량<input type="number" required name="qty" min="1" max="9999" value="1"></label></div>
+  <p class="muted">현재 화면에만 임시 등록됩니다. 새로고침하면 초기화됩니다.</p><div class="dialog-actions"><button type="button" class="secondary close-dialog">취소</button><button type="submit" class="primary">요청 등록</button></div></form>
+</dialog>
+<dialog id="detail-dialog"><div class="dialog-title"><div><small>PARTS OFFICE / DEMO</small><h2>요청 상세</h2></div><button type="button" class="close-dialog" aria-label="닫기">×</button></div><dl id="detail-content"></dl><div class="dialog-actions"><button class="secondary close-dialog">닫기</button></div></dialog>
+</body>
+</html>
