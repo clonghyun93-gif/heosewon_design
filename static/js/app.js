@@ -1,26 +1,6 @@
 "use strict";
 
 const $ = id => document.getElementById(id);
-const hero = $("hero");
-const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-function playEntrance() {
-  hero.classList.remove("is-animating");
-  if (motion.matches) return;
-  // Force style recalculation for an explicitly requested replay.
-  void hero.offsetWidth;
-  hero.classList.add("is-animating");
-}
-$("replay").addEventListener("click", playEntrance);
-// Start as soon as the vector truck is loaded, so the entire entrance is visible.
-const truckImage = hero.querySelector(".truck-art");
-const preload = new Image();
-let entranceStarted = false;
-const startOnce = () => { if (!entranceStarted) { entranceStarted = true; playEntrance(); } };
-preload.onload = startOnce;
-preload.onerror = () => hero.classList.remove("is-animating");
-preload.src = truckImage.getAttribute("src");
-if (preload.complete && preload.naturalWidth) startOnce();
-
 const fixture = [
  ["베어링 어셈블리","BRG-001",4,"대기"],["유압 밸브","HYD-024",2,"승인"],["드라이브 벨트","DRV-031",10,"검토"],["모터 하우징","MTR-017",1,"완료"],["공압 실린더","PNE-008",3,"완료"],
  ["O-Ring 세트","ORG-013",8,"대기"],["압력 센서","PRS-012",2,"검토"],["서보 모터","SVM-006",1,"승인"],["가이드 레일","GDR-005",4,"대기"],["리미트 스위치","LMT-009",5,"완료"],

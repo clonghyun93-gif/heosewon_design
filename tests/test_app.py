@@ -7,11 +7,11 @@ class PreviewTest(unittest.TestCase):
             response = client.get("/")
             self.assertEqual(response.status_code, 200)
             self.assertIn("필요해졌어요".encode(), response.data)
-            self.assertIn(b"/static/img/truck.svg", response.data)
+            self.assertIn(b"/static/img/truck.webp", response.data)
             self.assertNotIn(b"http://", response.data.replace(b"http://www.w3.org/2000/svg", b""))
             self.assertIn(b"/static/css/style.css", response.data)
             self.assertIn(b"/static/js/app.js", response.data)
-            for asset in ("css/style.css","js/app.js","img/truck.svg"):
+            for asset in ("css/style.css","css/hero-motion.css","js/app.js","js/hero-motion.js","img/truck.webp","img/road.webp"):
                 with client.get("/static/" + asset) as res:
                     self.assertEqual(res.status_code, 200)
     def test_no_database_endpoints(self):
