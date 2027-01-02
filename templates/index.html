@@ -48,19 +48,28 @@
       <div class="road-light"></div>
       <div class="ribbon ribbon-pale"></div><div class="ribbon ribbon-red"></div>
       <div class="road-speed"><i></i><i></i><i></i></div>
+      <div class="delivery-trail"><i></i><i></i></div>
+      <svg width="0" height="0" style="position:absolute">
+        <filter id="shutter"><feGaussianBlur stdDeviation="5 0.35"/></filter>
+      </svg>
       <div class="vehicle">
         <div class="contact-shadow"></div>
         <div class="truck-rig">
-          <img class="truck-art" src="{{ url_for('static', filename='img/truck.webp') }}" width="1800" height="600" alt="" draggable="false" fetchpriority="high">
+          <img class="truck-art" src="{{ url_for('static', filename='img/delivery.png') }}" width="1774" height="887" alt="" draggable="false" fetchpriority="high">
           <div class="wheel-overlay"></div>
+          <img class="truck-exposure" src="{{ url_for('static', filename='img/delivery.png') }}" alt="" style="filter:url(#shutter)">
         </div>
       </div>
+    </div>
+    <div class="courier" aria-hidden="true">
+      <div class="courier-shadow"></div>
+      <canvas width="320" height="320" data-src="{{ url_for('static', filename='img/courier.webp') }}"></canvas>
     </div>
     <div class="hero-copy"><div class="eyebrow"><i></i> PNO · PARTS DELIVERY</div>
       <h1 id="hero-title">부품이<br>필요해졌어요<span>.</span></h1>
       <p>지금 필요한 부품을 요청하고,<br>빠르게 받아보세요.</p>
     </div>
-    <button id="replay" class="replay" title="트럭 등장 효과 다시 보기" aria-label="트럭 등장 효과 다시 보기"><svg><use href="#i-replay"/></svg></button>
+    <button id="replay" class="replay" title="트럭과 피노 등장 효과 다시 보기" aria-label="트럭과 피노 등장 효과 다시 보기"><svg><use href="#i-replay"/></svg></button>
   </section>
 
   <section class="requests" aria-labelledby="list-title">

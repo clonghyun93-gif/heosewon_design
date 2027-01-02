@@ -1,0 +1,9 @@
+# 2027-01-02 트럭 및 피노 개선
+- 목표는 빠른 배송을 표현하는 트럭 진입과 피노 종종걸음 연출입니다. heosewon_design main e346307에서 작업했고 옆 폴더 pino_3d a0c7fde 원본은 수정하지 않았습니다.
+- static/img/delivery.png는 사진에서 인물과 배경을 제거하고 가려진 부분을 생성 보완한 1774×887 이미지입니다. 기존 truck.webp는 보존했고 사용하지 않습니다. 외부 업체 표기와 로켓을 제거했습니다. 트럭에는 빨간 두 사선과 PARTS OFFICE, 문에는 PNO를 적용했습니다. courier/model.js에서 사용자 요청대로 기존 파란 유니폼과 모자 색상을 복원하고 파란 모자 앞면에는 흰색 PINO를 넣었습니다. 상자는 PNO를 유지합니다. 이후에도 파란 의상을 유지합니다. static/css/hero-motion.css에서 모든 화면의 피노 크기를 약 15% 줄였습니다.
+- courier/model.js에서 각 손에 측면 엄지와 전면 네 손가락을 만들고 팔과 손목을 상자 위치에 연동했습니다. 보행, 정면 전환, 상자 내밀기와 인사를 조정했습니다. Chrome 환경에서 courier 폴더의 npm ci 및 npm run build로 studio.js와 render.mjs를 실행해 static/img/courier.webp(8열 80프레임), idle.webp(96프레임) 및 pino.png를 재생성합니다.
+- templates/index.html, static/css/hero-motion.css, static/js/hero-motion.js에 새 비율, 바퀴 두 개, 접지 그림자와 감속을 적용했습니다. 도로가 먼저 움직이고 0.24초부터 트럭이 이동합니다. 1.75초 정지, 2.05초 서스펜션 안정, 1.90~3.72초 피노 동작입니다. README도 갱신했습니다.
+- python app.py로 http://127.0.0.1:5000/ 실행 중입니다. node --check, git diff --check 및 tests/test_app.py와 test_motion_browser.py의 3개 테스트 통과. .venv에서 CHROMIUM_EXECUTABLE에 Chrome 경로를 지정하고 python -m unittest discover -s tests로 재검증합니다. HERO_PREVIEW 지정 시 캡처합니다. 보행과 인사, 1672·1440·851·650·390px 화면을 확인했습니다.
+- 실기기 미검증이며 기존 favicon.ico 요청은 404입니다. 오늘 작업은 heosewon_design의 main 브랜치에 한 커밋으로 정리합니다. 별도 운영 배포는 진행하지 않았습니다. 남은 필수 작업은 없습니다.
+손 흔들기와 wave.webp 제거. courier/model.js와 static/js/hero-motion.js에서 양손을 고정해 호흡, 눈 깜빡임, 귀 LED 밝기, 상자 고쳐 들기, 마우스를 올릴 때는 대기 동작 유지, 클릭 또는 탭 시에만 눈웃음과 고개 기울이기를 구현했습니다. 화면 밖, 비활성 탭 및 동작 줄이기에서 중지합니다. README 및 브라우저 테스트를 갱신했습니다. Chrome 클릭 후 눈웃음 캡처와 자동 복귀와 로컬 서버 응답 일치를 확인했습니다. 모바일 터치 실기기는 미검증입니다.
+배송 연출에는 SVG 가로 블러, 빨간 사선과 속도선, 도로의 미세한 흔들림, 접지 그림자를 사용합니다. courier/model.js에서 여섯 걸음 후 몸을 돌려 인사하도록 렌더링했습니다. hero-motion.js에서 실제 트럭 알파 채널로 피노를 가리므로 차량과 등장 경로 변경 시 tests/test_motion_browser.py의 구간 캡처를 검토합니다. 650px 이하에서는 재생 버튼을 우측 상단으로 이동했습니다.

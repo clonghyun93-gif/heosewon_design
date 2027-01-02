@@ -1,7 +1,7 @@
 # PNO PARTS OFFICE | Flask 디자인 시안
 Swiss Editorial + Industrial Minimalism 스타일의 독립적인 HTML/CSS/JS 데모입니다.
 아이보리/차콜/오렌지 레드, 큰 한글 헤드라인, 좌측 내비게이션, 검색창, 테이블을 그대로 살렸습니다.
-우측 트럭과 도로는 공개용으로 독립 생성한 실사풍 이미지(WebP)입니다. 사진 형태의 차량과 배경을 분리하고 차량 이동 거리와 바퀴 회전을 연동했습니다. 외부에서 전달받은 원본 사진, 실제 업무 데이터, 인증 정보는 포함하지 않습니다.
+트럭은 사용자 제공 사진을 바탕으로 인물과 배경을 제거하고 가려진 부분을 생성해 보완했습니다. 도로는 기존 로컬 이미지입니다.
 
 ## 실행 (Windows / Linux / macOS)
 1. ZIP 압축 해제 후 프로젝트 디렉터리에서 터미널을 엽니다.
@@ -10,16 +10,16 @@ Swiss Editorial + Industrial Minimalism 스타일의 독립적인 HTML/CSS/JS �
 3. `python app.py`
 4. 브라우저에서 http://127.0.0.1:5000 열기.
 
-## 트럭 연출 v2.0
-- 사이트 첫 진입 시 약 2.75초 동안 화면 오른쪽 바깥에서 진입하고, 빠른 주행에서 부드럽게 감속해 정지합니다.
-- 타이어 유효 반지름과 차량 이동 거리로 계산한 5개 바퀴의 회전각이 차량 이동과 동일한 시간 곡선을 사용합니다.
+## 트럭과 피노
+- 도로가 먼저 움직이고 0.24초에 배송 트럭이 진입합니다. 차체의 가로 방향 블러와 두 빨간 사선 잔상이 감속 중 사라집니다. 1.75초에 바퀴가 멈추고 2.05초에 차체가 안정됩니다.
+- 타이어 유효 반지름과 차량 이동 거리로 계산한 2개 바퀴의 회전각이 차량 이동과 동일한 시간 곡선을 사용합니다.
 - 미세한 차체 서스펜션 움직임, 접지 그림자, 실사 도로 패럴랙스와 노면 속도감 효과를 적용했습니다.
 - 첫 화면에서만 자동 재생되며, 우측 아래 버튼으로 다시 볼 수 있습니다.
 - 동작 줄이기 설정에서는 정지한 상태로 표시합니다.
-- Web Animations API의 transform/opacity를 사용하여 레이아웃 재계산 최소화. 이미지 로딩 후 시작하며 반복 CPU 애니메이션이 없습니다.
+- Web Animations API의 transform/opacity를 사용하여 레이아웃 재계산 최소화. 피노는 양손으로 상자를 받치고 눈을 깜빡이며 가끔 상자를 고쳐 듭니다. 귀 LED가 은은하게 빛나며 피노를 클릭하거나 탭하면 고개를 기울이고 웃습니다. 화면 밖과 숨긴 탭에서는 대기 동작을 멈춥니다.
 - static/css/hero-motion.css: 히어로 구성 및 바퀴 캡처 영역.
 - static/js/hero-motion.js: 동기화된 이동, 바퀴 회전, 감속 및 다시 재생.
-- static/img/truck.webp / road.webp: 독립 생성한 실사풍 차량/도로 자산.
+- 1.90초부터 피노가 트럭 뒤에서 여섯 걸음으로 돌아 나와 3.72초에 인사를 마칩니다. 운전석의 투명도에 따라 피노를 가리므로 차량 이미지 교체 시 가림 영역과 바퀴 위치를 다시 확인합니다. courier 폴더에서 Chrome 설치 후 npm ci와 npm run build로 등장 80프레임과 대기 동작 96프레임 WebP 및 정면 PNG를 생성합니다.
 
 ## 미리보기 기능
 검색, 상태/기간 필터, 목록 페이지 이동, 상세 팝업, 임시 요청 추가.
@@ -35,7 +35,7 @@ Swiss Editorial + Industrial Minimalism 스타일의 독립적인 HTML/CSS/JS �
 - static/css/style.css: 디자인 및 모션
 - static/js/app.js: 데모 인터랙션
 - static/js/hero-motion.js, static/css/hero-motion.css: 차량 연출
-- static/img/truck.webp, road.webp: 독립 제작한 실사풍 차량/도로 자산
+- static/img/delivery.png, road.webp, courier.webp, idle.webp, pino.png에 차량, 도로와 피노 이미지가 있습니다.
 - tests/test_app.py: Flask 라우트/정적 자산 점검
 
 ## 검증

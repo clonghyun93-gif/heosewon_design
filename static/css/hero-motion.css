@@ -49,8 +49,8 @@
   background: linear-gradient(180deg,#e9c7bc 0%,#cf8f7722 88%,transparent);
 }
 .vehicle {
-  width: 57%;
-  right: 9%;
+  width: min(60%, clamp(540px, 34vw, 695px));
+  left: 32%;
   bottom: 9.5%;
   position: absolute;
   z-index: 5;
@@ -67,7 +67,7 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 3 / 1;
+  aspect-ratio: 2 / 1;
   user-select: none;
   pointer-events: none;
 }
@@ -75,12 +75,20 @@
   position: absolute;
   z-index: -1;
   left: 3%; right: 1%;
-  bottom: -0.8%;
+  bottom: -2.6%;
   height: 10%;
   border-radius: 50%;
   background: radial-gradient(ellipse at center,#201b16a8 0%,#302a2359 50%,transparent 76%);
   filter: blur(4px);
   transform: skewX(-14deg);
+}
+.vehicle::before {
+  content:"";
+  position:absolute;
+  inset:95% 0 -3%;
+  background:
+    radial-gradient(ellipse 8% 42% at 20.7% 50%,#181312b8,transparent),
+    radial-gradient(ellipse 8% 42% at 73.1% 50%,#181312b8,transparent);
 }
 .wheel-overlay {
   position: absolute;
@@ -131,6 +139,41 @@
   filter: blur(.7px);
 }
 .road-speed i:nth-child(1) { top: 15%; width: 66%; }
+.delivery-trail {
+  position:absolute;
+  inset:0;
+  z-index:3;
+  pointer-events:none;
+  overflow:hidden;
+}
+.delivery-trail i {
+  position:absolute;
+  top:3%;
+  left:0;
+  width:4%;
+  height:76%;
+  opacity:0;
+  background:linear-gradient(180deg,transparent,#ff4e26 30%,#da200b 74%,transparent);
+  filter:blur(1px);
+}
+.delivery-trail i::after {
+  content:"";
+  position:absolute;
+  left:80%;
+  top:30%;
+  width:900%;
+  height:58%;
+  background:linear-gradient(90deg,#ef381d88,transparent);
+  mask-image:linear-gradient(transparent,#000 12%,transparent 14%,#000 50%,transparent 92%);
+}
+.truck-exposure {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  opacity:0;
+  pointer-events:none;
+}
 .road-speed i:nth-child(2) { top: 52%; left: 12%; width: 82%; }
 .road-speed i:nth-child(3) { top: 88%; left: 22%; width: 71%; }
 .js .hero:not(.is-ready) .vehicle { visibility: hidden; }
@@ -141,21 +184,63 @@
 .hero.is-driving .road-speed { will-change: opacity, transform; }
 
 @media(max-width:1150px) {
-  .vehicle { width: 64%; right: 5.5%; bottom: 10%; }
+  .vehicle { width: 64%; left: 30%; bottom: 10%; }
 }
 @media(max-width:850px) {
   .cinematic-scene { width: 68%; }
-  .vehicle { width: 75%; right: 4%; bottom: 10%; }
+  .vehicle { width: 67%; left: 30%; bottom: 10%; }
   .cinematic-scene .ribbon { width: 68px; left: 48%; }
   .cinematic-scene .ribbon-pale { width: 40px; left: 37%; }
 }
 @media(max-width:480px) {
   .cinematic-scene { width: 86%; top: 65px; }
-  .vehicle { width: 57%; right: 3%; bottom: 8.5%; }
+  .vehicle { left: 35%; bottom: 8.5%; }
   .cinematic-scene::after { background: linear-gradient(90deg,var(--paper),#f8f5f0b3 25%,transparent 68%); }
   .cinematic-scene .ribbon-red { left: 53%; top: -180px; }
 }
 @media(prefers-reduced-motion:reduce) {
   .js .hero:not(.is-ready) .vehicle { visibility: visible; }
   .road-speed { opacity: 0 !important; }
+}
+
+/* Pino stands on the near edge of the road, in front of the cab. */
+.courier {
+  position:absolute;
+  z-index:1;
+  left:49%;
+  bottom:1%;
+  width:min(17.85%, 242px);
+  aspect-ratio:1;
+  margin-left:0;
+  translate:-50% 0;
+  pointer-events:none;
+  transform-origin:50% 94%;
+}
+.courier-shadow {
+  content:"";
+  position:absolute;
+  inset:87% 11% 0 11%;
+  background:
+    radial-gradient(ellipse 14% 22% at 38% 55%,#17122499,transparent),
+    radial-gradient(ellipse 14% 22% at 62% 55%,#17122499,transparent),
+    radial-gradient(ellipse, #33211cb0, #38291f44 43%, transparent 71%);
+}
+@media (prefers-reduced-motion:no-preference) {
+  .hero.is-ready:not(.is-driving) .courier canvas { pointer-events:auto; cursor:pointer; }
+}
+.courier canvas { position:relative; width:100%; height:100%; }
+.js .hero:not(.is-ready) .courier { visibility:hidden; }
+@media(max-width:1150px){ .courier{left:50%;width:15.3%;} }
+@media(max-width:850px){ .courier{left:49%;width:17.85%;} }
+@media(max-width:650px){
+  .hero .replay {top:14px;right:14px;bottom:auto}
+  .hero {align-items:flex-start;min-height:335px}
+  .hero-copy {width:100%;padding-top:20px}
+  .courier {left:42%;width:22.1%;bottom:0}
+  .vehicle {width:72%;left:26%}
+}
+@media(max-width:480px){
+  .hero {min-height:320px}
+  .courier {left:39%;width:27.2%}
+  .vehicle {width:63%;left:35%}
 }
